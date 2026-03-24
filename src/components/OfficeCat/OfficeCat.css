@@ -1,0 +1,98 @@
+/* Office Cat */
+.office-cat {
+  position: absolute;
+  cursor: pointer;
+}
+
+/* Shadow */
+.cat-shadow {
+  position: absolute;
+  bottom: -2px;
+  left: 8px;
+  width: 32px;
+  height: 4px;
+  background: rgba(0, 0, 0, 0.15);
+  clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+}
+
+/* Sleeping breathe */
+.cat-sleeping .cat-sprite {
+  animation: cat-sleep-breathe 1.5s ease-in-out infinite;
+}
+@keyframes cat-sleep-breathe {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2px); }
+}
+
+/* Sleeping ZZZ */
+.cat-zzz {
+  position: absolute;
+  top: -12px;
+  right: -8px;
+  font-size: 6px;
+  color: var(--panel-text, #E0E0E0);
+  font-family: 'Press Start 2P', monospace;
+  animation: zzz-float 2s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes zzz-float {
+  0%, 100% { transform: translateY(0); opacity: 0.5; }
+  50% { transform: translateY(-4px); opacity: 1; }
+}
+
+/* Grooming paw */
+.cat-grooming .cat-sprite {
+  animation: cat-groom-body 0.5s ease-in-out infinite;
+}
+@keyframes cat-groom-body {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-1px); }
+}
+
+/* Walking legs */
+.cat-walking .cat-sprite {
+  animation: cat-walk-bob 0.3s linear infinite;
+}
+@keyframes cat-walk-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2px); }
+}
+
+/* Purring vibration */
+.cat-purring .cat-sprite {
+  animation: cat-purr 0.15s linear infinite;
+}
+@keyframes cat-purr {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(1px); }
+}
+
+/* Desk jump */
+.cat-desk-jump .cat-sprite {
+  animation: cat-jump 0.4s ease-out forwards;
+}
+@keyframes cat-jump {
+  0% { transform: translateY(0); }
+  40% { transform: translateY(-40px); }
+  60% { transform: translateY(-40px); }
+  100% { transform: translateY(-32px); }
+}
+
+/* Heart particles */
+.cat-heart {
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  font-size: 10px;
+  animation: heart-float 1s ease-out forwards;
+  pointer-events: none;
+}
+@keyframes heart-float {
+  0% { transform: translateY(0) scale(0.5); opacity: 1; }
+  100% { transform: translateY(-20px) scale(1.2); opacity: 0; }
+}
+
+/* On desk - slightly elevated */
+.cat-on-desk {
+  filter: drop-shadow(0 2px 2px rgba(0,0,0,0.2));
+}

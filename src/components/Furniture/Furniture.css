@@ -1,0 +1,150 @@
+/* ===== Window ===== */
+.curtain {
+  position: absolute;
+  top: 0;
+  width: 20%;
+  height: 100%;
+  background: var(--curtain);
+  opacity: 0.5;
+}
+.curtain-left { left: 0; }
+.curtain-right { right: 0; }
+
+.window-light {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(255,255,255,0.1);
+  animation: windowShimmer 5s ease-in-out infinite;
+}
+
+@keyframes windowShimmer {
+  0%, 100% { opacity: 0; }
+  50% { opacity: 1; }
+}
+
+/* ===== Coffee Machine ===== */
+.coffee-machine {
+  cursor: pointer;
+  transition: filter 0.1s;
+}
+.coffee-machine:hover {
+  filter: brightness(1.2);
+}
+
+.steam-particle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: rgba(255,255,255,0.7);
+  border-radius: 0;
+  animation: steamRise 2s ease-out infinite;
+}
+.steam-particle:nth-child(1) { left: 4px; animation-delay: 0s; }
+.steam-particle:nth-child(2) { left: 10px; animation-delay: 0.6s; }
+.steam-particle:nth-child(3) { left: 16px; animation-delay: 1.2s; }
+
+@keyframes steamRise {
+  0% { transform: translateY(0); opacity: 0.8; }
+  50% { transform: translateY(-12px); opacity: 0.4; }
+  100% { transform: translateY(-24px); opacity: 0; }
+}
+
+.coffee-active .steam-particle {
+  animation-duration: 0.6s;
+  background: rgba(255,255,255,0.9);
+  width: 6px;
+  height: 6px;
+}
+
+/* ===== Plant ===== */
+.plant-sway {
+  animation: plantSway 3s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+@keyframes plantSway {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(1deg); }
+  75% { transform: rotate(-1deg); }
+}
+
+/* ===== Screen flicker ===== */
+.screen-flicker {
+  animation: screenFlicker 0.8s step-end infinite;
+}
+
+@keyframes screenFlicker {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.85; }
+}
+
+/* ===== Whiteboard ===== */
+.whiteboard {
+  cursor: pointer;
+  transition: filter 0.1s;
+}
+.whiteboard:hover {
+  filter: brightness(1.1);
+}
+
+/* ===== Bulletin board ===== */
+.bulletin-board {
+  position: absolute;
+}
+
+/* ===== Mini Kanban on Whiteboard ===== */
+.mini-kanban {
+  position: absolute;
+  top: 8px;
+  left: 4px;
+  width: 108px;
+  height: 60px;
+  display: flex;
+  gap: 2px;
+}
+
+.mini-kanban-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  align-items: center;
+  padding-top: 8px;
+  position: relative;
+}
+
+.mini-kanban-col::before {
+  content: attr(data-label);
+  position: absolute;
+  top: 0;
+  font-size: 4px;
+  color: #999;
+  font-family: 'Press Start 2P', monospace;
+}
+
+.mini-card {
+  width: 8px;
+  height: 4px;
+}
+
+.mini-progress {
+  position: absolute;
+  bottom: 4px;
+  left: 4px;
+  width: 108px;
+  height: 4px;
+  background: #DDDDDD;
+}
+
+.mini-progress-fill {
+  height: 100%;
+  background: #2ECC71;
+  transition: width 0.5s ease;
+}
+
+.mini-progress-glow {
+  box-shadow: 0 0 4px #2ECC71;
+}

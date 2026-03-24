@@ -1,0 +1,46 @@
+/* ===== Energy Bar (mini, above status bubble) ===== */
+.energy-bar-wrapper {
+  position: absolute;
+  top: -48px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 102;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.energy-mood-emoji {
+  font-size: 10px;
+  line-height: 1;
+}
+
+.energy-bar {
+  width: 40px;
+  height: 4px;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid var(--bubble-border, #7F8C8D);
+  overflow: hidden;
+  clip-path: polygon(
+    2px 0%, calc(100% - 2px) 0%,
+    100% 2px, 100% calc(100% - 2px),
+    calc(100% - 2px) 100%, 2px 100%,
+    0% calc(100% - 2px), 0% 2px
+  );
+}
+
+.energy-bar__fill {
+  height: 100%;
+  transition: width 1s linear, background 0.5s;
+}
+
+/* Low energy pulse */
+.energy-bar--low .energy-bar {
+  animation: energyPulse 1s ease-in-out infinite;
+}
+
+@keyframes energyPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}

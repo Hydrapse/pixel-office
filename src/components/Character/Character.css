@@ -1,0 +1,126 @@
+/* ===== Character Wrapper ===== */
+.character-wrapper {
+  cursor: pointer;
+  transition: filter 0.15s;
+}
+
+.character-hovered {
+  filter: brightness(1.15);
+}
+
+.character-hovered .character-sprite-container {
+  filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.5));
+}
+
+/* ===== Sprite Container ===== */
+.character-sprite-container {
+  position: relative;
+  width: 96px; /* 24 * 4 */
+  height: 96px;
+  margin-left: 28px; /* offset to sit at desk */
+  z-index: 2;
+}
+
+/* ===== Idle breathing ===== */
+.breathing {
+  animation: breathe 2s ease-in-out infinite;
+}
+
+@keyframes breathe {
+  0%, 100% { transform: translateY(0); }
+  25% { transform: translateY(-4px); }
+  75% { transform: translateY(4px); }
+}
+
+/* ===== Typing animation ===== */
+.typing .char-hand-left,
+.typing .char-hand-right {
+  animation: typeHands 0.5s step-end infinite;
+}
+
+.typing .char-hand-right {
+  animation-delay: 0.25s;
+}
+
+@keyframes typeHands {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+/* ===== Think head tilt ===== */
+.thinking-anim {
+  animation: thinkTilt 3s ease-in-out infinite;
+}
+
+@keyframes thinkTilt {
+  0%, 100% { transform: translateX(0) translateY(0); }
+  30% { transform: translateX(-4px) translateY(-4px); }
+  60% { transform: translateX(0) translateY(0); }
+}
+
+/* ===== Found bug celebration ===== */
+.found-bug-anim {
+  animation: bugShake 0.4s ease-in-out infinite;
+}
+
+@keyframes bugShake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-2px); }
+  75% { transform: translateX(2px); }
+}
+
+/* ===== Walking mode ===== */
+.walking {
+  transition: none; /* disable hover transitions while walking */
+}
+
+.walking .character-sprite-container {
+  animation: walkBob 0.4s steps(2) infinite;
+}
+
+@keyframes walkBob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2px); }
+}
+
+/* Walking leg animations */
+.walking-sprite .char-leg-left {
+  animation: walkLegLeft 0.4s steps(2) infinite;
+}
+
+.walking-sprite .char-leg-right {
+  animation: walkLegRight 0.4s steps(2) infinite;
+}
+
+@keyframes walkLegLeft {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+@keyframes walkLegRight {
+  0% { transform: translateY(-4px); }
+  50% { transform: translateY(0); }
+  100% { transform: translateY(-4px); }
+}
+
+/* ===== Task Execution: Receiving (nod) ===== */
+.char-receiving .character-sprite-container {
+  animation: nodReceive 0.5s ease-in-out 2;
+}
+
+@keyframes nodReceive {
+  0%, 100% { transform: translateY(0); }
+  30% { transform: translateY(-4px); }
+  60% { transform: translateY(2px); }
+}
+
+/* ===== Task Execution: Completing (bounce) ===== */
+.char-completing .character-sprite-container {
+  animation: bounceComplete 0.5s ease-in-out 3;
+}
+
+@keyframes bounceComplete {
+  0%, 100% { transform: translateY(0); }
+  40% { transform: translateY(-8px); }
+  60% { transform: translateY(-4px); }
+}

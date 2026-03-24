@@ -1,0 +1,67 @@
+export const SPRINT_PHASES = [
+  {
+    id: 'planning',
+    name: '📋 计划阶段',
+    duration: 30000,
+    emoji: '📋',
+    color: '#3498DB',
+    characterOverrides: {
+      orion: [{ state: 'delegating', duration: 12000 }, { state: 'thinking', duration: 8000 }, { state: 'delegating', duration: 10000 }],
+      parker: [{ state: 'planning', duration: 15000 }, { state: 'meeting', duration: 10000 }, { state: 'planning', duration: 5000 }],
+      devon: [{ state: 'idle', duration: 10000 }, { state: 'thinking', duration: 15000 }, { state: 'idle', duration: 5000 }],
+      quinn: [{ state: 'reviewing', duration: 10000 }, { state: 'idle', duration: 10000 }, { state: 'planning', duration: 10000 }],
+    },
+  },
+  {
+    id: 'development',
+    name: '💻 开发阶段',
+    duration: 60000,
+    emoji: '💻',
+    color: '#2ECC71',
+    characterOverrides: {
+      orion: [{ state: 'reviewing', duration: 15000 }, { state: 'thinking', duration: 10000 }, { state: 'reviewing', duration: 15000 }, { state: 'delegating', duration: 10000 }, { state: 'idle', duration: 10000 }],
+      parker: [{ state: 'reviewing', duration: 20000 }, { state: 'planning', duration: 20000 }, { state: 'idle', duration: 10000 }, { state: 'meeting', duration: 10000 }],
+      devon: [{ state: 'coding', duration: 20000 }, { state: 'thinking', duration: 5000 }, { state: 'coding', duration: 15000 }, { state: 'debugging', duration: 10000 }, { state: 'coding', duration: 10000 }],
+      quinn: [{ state: 'idle', duration: 15000 }, { state: 'reviewing', duration: 15000 }, { state: 'testing', duration: 15000 }, { state: 'idle', duration: 15000 }],
+    },
+  },
+  {
+    id: 'testing',
+    name: '🔬 测试阶段',
+    duration: 40000,
+    emoji: '🔬',
+    color: '#E67E22',
+    characterOverrides: {
+      orion: [{ state: 'reviewing', duration: 20000 }, { state: 'idle', duration: 10000 }, { state: 'thinking', duration: 10000 }],
+      parker: [{ state: 'reviewing', duration: 15000 }, { state: 'meeting', duration: 10000 }, { state: 'reviewing', duration: 15000 }],
+      devon: [{ state: 'debugging', duration: 15000 }, { state: 'coding', duration: 10000 }, { state: 'idle', duration: 5000 }, { state: 'debugging', duration: 10000 }],
+      quinn: [{ state: 'testing', duration: 15000 }, { state: 'found-bug', duration: 5000 }, { state: 'testing', duration: 10000 }, { state: 'reviewing', duration: 10000 }],
+    },
+  },
+  {
+    id: 'review',
+    name: '👁 评审阶段',
+    duration: 20000,
+    emoji: '👁',
+    color: '#9B59B6',
+    characterOverrides: {
+      orion: [{ state: 'reviewing', duration: 10000 }, { state: 'delegating', duration: 10000 }],
+      parker: [{ state: 'meeting', duration: 10000 }, { state: 'reviewing', duration: 10000 }],
+      devon: [{ state: 'idle', duration: 8000 }, { state: 'thinking', duration: 12000 }],
+      quinn: [{ state: 'reviewing', duration: 10000 }, { state: 'testing', duration: 10000 }],
+    },
+  },
+  {
+    id: 'release',
+    name: '🚀 发布阶段',
+    duration: 10000,
+    emoji: '🚀',
+    color: '#FFD700',
+    characterOverrides: {
+      orion: [{ state: 'idle', duration: 10000 }],
+      parker: [{ state: 'idle', duration: 10000 }],
+      devon: [{ state: 'idle', duration: 10000 }],
+      quinn: [{ state: 'idle', duration: 10000 }],
+    },
+  },
+];

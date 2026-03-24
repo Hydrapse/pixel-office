@@ -1,0 +1,103 @@
+/* ===== Lighting Overlay ===== */
+.lighting-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 200;
+  transition: background 120s linear;
+}
+
+/* ===== Time Phase Selector ===== */
+.time-phase-toggle {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 300;
+  pointer-events: auto;
+}
+
+.time-phase-btn {
+  width: 24px;
+  height: 24px;
+  background: rgba(0, 0, 0, 0.4);
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  line-height: 1;
+  padding: 0;
+  /* Pixel corners */
+  clip-path: polygon(
+    4px 0%, calc(100% - 4px) 0%,
+    100% 4px, 100% calc(100% - 4px),
+    calc(100% - 4px) 100%, 4px 100%,
+    0% calc(100% - 4px), 0% 4px
+  );
+  transition: background 0.2s;
+}
+
+.time-phase-btn:hover {
+  background: rgba(0, 0, 0, 0.6);
+}
+
+/* ===== Dropdown Menu ===== */
+.time-phase-menu {
+  position: absolute;
+  top: 28px;
+  left: 0;
+  background: rgba(26, 26, 46, 0.95);
+  border: 2px solid #444;
+  padding: 4px 0;
+  z-index: 301;
+  min-width: 100px;
+  clip-path: polygon(
+    4px 0%, calc(100% - 4px) 0%,
+    100% 4px, 100% calc(100% - 4px),
+    calc(100% - 4px) 100%, 4px 100%,
+    0% calc(100% - 4px), 0% 4px
+  );
+}
+
+.time-phase-option {
+  display: block;
+  width: 100%;
+  padding: 4px 8px;
+  background: transparent;
+  border: none;
+  color: #E0E0E0;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 6px;
+  text-align: left;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.time-phase-option:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.time-phase-option.active {
+  color: #FFD700;
+}
+
+.time-phase-divider {
+  height: 1px;
+  background: #444;
+  margin: 2px 4px;
+}
+
+/* ===== Stars ===== */
+.star {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: #FFFFFF;
+  animation: starTwinkle 2s ease-in-out infinite;
+}
+
+@keyframes starTwinkle {
+  0%, 100% { opacity: 0.3; }
+  50%      { opacity: 1; }
+}

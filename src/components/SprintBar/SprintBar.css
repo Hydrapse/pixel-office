@@ -1,0 +1,117 @@
+.sprint-bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 640px;
+  height: 20px;
+  background: rgba(26, 26, 46, 0.9);
+  border-top: 4px solid #333;
+  display: flex;
+  align-items: center;
+  z-index: 45;
+  padding: 0 8px;
+  box-sizing: border-box;
+}
+
+.sprint-phases {
+  display: flex;
+  width: 100%;
+  height: 8px;
+  gap: 2px;
+}
+
+.sprint-phase-segment {
+  flex: 1;
+  height: 100%;
+  background: #333;
+  position: relative;
+  transition: background 0.3s;
+}
+
+.sprint-phase-segment.completed {
+  background: #555;
+}
+
+.sprint-phase-progress {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  transition: width 0.5s linear;
+}
+
+.sprint-phase-label {
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: 'Press Start 2P', monospace;
+  font-size: 5px;
+  color: var(--panel-text, #AAAAAA);
+  white-space: nowrap;
+}
+
+.sprint-counter {
+  position: absolute;
+  right: 8px;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 5px;
+  color: var(--accent, #FFD700);
+}
+
+.sprint-transition {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 640px;
+  height: 480px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 80;
+  pointer-events: none;
+  animation: sprint-flash 1.2s ease forwards;
+}
+
+@keyframes sprint-flash {
+  0% {
+    background: transparent;
+  }
+  15% {
+    background: rgba(255, 255, 255, 0.6);
+  }
+  40% {
+    background: rgba(255, 255, 255, 0.1);
+  }
+  100% {
+    background: transparent;
+    opacity: 0;
+  }
+}
+
+.sprint-transition-text {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 14px;
+  color: var(--accent, #FFD700);
+  text-shadow: 0 0 8px rgba(255, 215, 0, 0.8);
+  animation: sprint-text-pop 1.2s ease forwards;
+}
+
+@keyframes sprint-text-pop {
+  0% {
+    transform: scale(0.5);
+    opacity: 0;
+  }
+  20% {
+    transform: scale(1.2);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0;
+  }
+}

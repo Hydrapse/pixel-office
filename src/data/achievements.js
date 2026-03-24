@@ -1,0 +1,17 @@
+export const ACHIEVEMENTS = [
+  { id: 'coffee-master', name: '☕ 咖啡达人', description: '点击咖啡机 10 次', icon: '☕', target: 10, trackKey: 'coffee_clicks', category: 'interaction' },
+  { id: 'gossip-king', name: '👑 八卦王', description: '触发 20 次对话', icon: '💬', target: 20, trackKey: 'dialogues_triggered', category: 'interaction' },
+  { id: 'bug-hunter', name: '🐛 Bug 猎手', description: '看到 Quinn 发现 bug 5 次', icon: '🔍', target: 5, trackKey: 'quinn_found_bug', category: 'interaction' },
+  { id: 'hard-worker', name: '💪 劳模', description: '完成 10 个任务', icon: '🏅', target: 10, trackKey: 'tasks_completed', category: 'interaction' },
+  { id: 'click-addict', name: '🖱️ 点击狂魔', description: '点击角色 50 次', icon: '🖱️', target: 50, trackKey: 'char_clicks', category: 'interaction' },
+  { id: 'rubber-duck', name: '🦆 鸭子顾问', description: '触发橡皮鸭彩蛋 3 次', icon: '🦆', target: 3, trackKey: 'duck_clicks', category: 'discovery' },
+  { id: 'angry-orion', name: '😤 老板生气了', description: '让 Orion 说"别戳了" 3 次', icon: '😤', target: 3, trackKey: 'orion_angry', category: 'discovery' },
+  { id: 'night-owl', name: '🌙 夜猫子', description: '在夜间阶段访问办公室', icon: '🦉', target: 1, trackKey: 'night_visits', category: 'discovery' },
+  { id: 'early-bird', name: '🌅 早起鸟', description: '在黎明阶段访问办公室', icon: '🐦', target: 1, trackKey: 'dawn_visits', category: 'discovery' },
+  { id: 'cuckoo-witness', name: '🐦 布谷目击者', description: '看到整点布谷鸟弹出', icon: '⏰', target: 1, trackKey: 'cuckoo_seen', category: 'discovery' },
+  { id: 'whiteboard-reader', name: '📝 白板考古', description: '长按白板查看 TODO 列表', icon: '📋', target: 1, trackKey: 'whiteboard_opened', category: 'discovery' },
+  { id: 'task-master', name: '📊 任务大师', description: '在看板中创建 5 个自定义任务', icon: '📊', target: 5, trackKey: 'tasks_created', category: 'interaction' },
+  { id: 'coffee-addict', name: '🫠 咖啡因成瘾', description: '点击咖啡机 50 次', icon: '☕', target: 50, trackKey: 'coffee_clicks', category: 'persistence' },
+  { id: 'social-butterfly', name: '🦋 社交达人', description: '看到 50 次对话', icon: '🦋', target: 50, trackKey: 'dialogues_triggered', category: 'persistence' },
+  { id: 'full-observer', name: '👀 全知全能', description: '点击过全部 4 个角色查看信息', icon: '👁️', target: 4, trackKey: 'unique_chars_clicked', category: 'discovery' },
+];

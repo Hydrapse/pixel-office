@@ -1,0 +1,35 @@
+/* ===== Pixel Progress Bar ===== */
+.progress-bar {
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 48px;
+  height: 6px;
+  background: var(--panel-bg, #2C3E50);
+  border: 2px solid var(--bubble-border, #7F8C8D);
+  z-index: 101;
+  overflow: hidden;
+  clip-path: polygon(
+    2px 0%, calc(100% - 2px) 0%,
+    100% 2px, 100% calc(100% - 2px),
+    calc(100% - 2px) 100%, 2px 100%,
+    0% calc(100% - 2px), 0% 2px
+  );
+}
+
+.progress-bar__fill {
+  height: 100%;
+  background: var(--accent, #F1C40F);
+  transition: width 0.5s linear;
+}
+
+/* Flash when full */
+.progress-bar--full {
+  animation: progressFlash 0.4s ease-in-out 2;
+}
+
+@keyframes progressFlash {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}

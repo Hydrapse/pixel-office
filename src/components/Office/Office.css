@@ -1,0 +1,27 @@
+.office-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  background: #111122;
+}
+
+.office-scene {
+  position: relative;
+  width: 640px;
+  height: 480px;
+  overflow: hidden;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  /* Subtle shadow to float the scene */
+  box-shadow: 0 0 60px rgba(0,0,0,0.5);
+}
+
+/* Scale up on large screens */
+@media (min-width: 1400px) and (min-height: 1000px) {
+  .office-scene {
+    transform: scale(2);
+    transform-origin: center center;
+  }
+}

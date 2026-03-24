@@ -1,0 +1,131 @@
+/* ===== Pixel Radio ===== */
+.pixel-radio {
+  position: absolute;
+  left: 480px;
+  top: 168px;
+  width: 32px;
+  height: 40px;
+  z-index: 10;
+  cursor: pointer;
+}
+
+.radio-body {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 32px;
+  height: 32px;
+  background: #8B4513;
+  border: 2px solid #5C2E00;
+}
+
+.radio-antenna {
+  position: absolute;
+  top: -12px;
+  left: 12px;
+  width: 4px;
+  height: 12px;
+  background: #666666;
+}
+
+.radio-antenna-tip {
+  position: absolute;
+  top: -4px;
+  left: 0;
+  width: 4px;
+  height: 4px;
+  background: var(--accent, #FFD700);
+}
+
+.radio-speaker {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 16px;
+  height: 12px;
+  background: repeating-linear-gradient(
+    0deg,
+    #333333 0px, #333333 2px,
+    #555555 2px, #555555 4px
+  );
+}
+
+.radio-led {
+  width: 4px;
+  height: 4px;
+  position: absolute;
+  bottom: 8px;
+  opacity: 0.3;
+}
+
+.radio-playing .radio-led {
+  animation: led-pulse 0.8s ease-in-out infinite alternate;
+}
+.radio-playing .radio-led:nth-child(3) { animation-delay: 0.2s; }
+.radio-playing .radio-led:nth-child(4) { animation-delay: 0.4s; }
+
+@keyframes led-pulse {
+  0%   { opacity: 0.3; }
+  100% { opacity: 1.0; box-shadow: 0 0 4px currentColor; }
+}
+
+/* Volume Panel */
+.radio-volume-panel {
+  position: absolute;
+  top: -44px;
+  left: -8px;
+  width: 48px;
+  height: 28px;
+  background: var(--panel-bg, #1A1A2E);
+  border: 2px solid #333333;
+  padding: 4px;
+  clip-path: polygon(4px 0%, calc(100% - 4px) 0%, 100% 4px, 100% calc(100% - 4px),
+                     calc(100% - 4px) 100%, 4px 100%, 0% calc(100% - 4px), 0% 4px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  z-index: 60;
+}
+
+.radio-slider {
+  width: 36px;
+  height: 8px;
+  background: #333333;
+  position: relative;
+  cursor: pointer;
+}
+
+.radio-slider-fill {
+  height: 100%;
+  background: var(--accent, #FFD700);
+  transition: width 0.1s;
+}
+
+.radio-slider-knob {
+  width: 4px;
+  height: 12px;
+  background: #FFFFFF;
+  position: absolute;
+  top: -2px;
+  border: 1px solid #333;
+  pointer-events: none;
+}
+
+.radio-mute-btn {
+  width: 20px;
+  height: 12px;
+  background: transparent;
+  border: 1px solid #FFFFFF;
+  color: #FFFFFF;
+  font-size: 6px;
+  cursor: pointer;
+  font-family: 'Press Start 2P', monospace;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.radio-mute-btn.muted {
+  background: #E74C3C;
+}

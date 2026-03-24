@@ -1,0 +1,112 @@
+/* ===== Info Panel ===== */
+.info-panel {
+  position: absolute;
+  width: 240px;
+  background: var(--panel-bg);
+  border: 2px solid #444;
+  padding: 12px;
+  z-index: 200;
+  color: var(--panel-text);
+  font-family: 'Press Start 2P', monospace;
+  animation: panelOpen 0.25s ease-out;
+  /* Pixel corner clip */
+  clip-path: polygon(
+    4px 0%, calc(100% - 4px) 0%,
+    100% 4px, 100% calc(100% - 4px),
+    calc(100% - 4px) 100%, 4px 100%,
+    0% calc(100% - 4px), 0% 4px
+  );
+}
+
+@keyframes panelOpen {
+  0% { opacity: 0; transform: scale(0.8); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+.info-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.info-avatar {
+  width: 40px;
+  height: 40px;
+  border: 3px solid;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.info-avatar-inner {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.info-name-section {
+  flex: 1;
+  min-width: 0;
+}
+
+.info-name {
+  font-size: 10px;
+  color: #FFF;
+  margin-bottom: 4px;
+}
+
+.info-role {
+  font-size: 7px;
+}
+
+.info-close {
+  background: none;
+  border: none;
+  color: var(--panel-text);
+  cursor: pointer;
+  font-size: 10px;
+  padding: 4px;
+  font-family: 'Press Start 2P', monospace;
+  align-self: flex-start;
+}
+
+.info-close:hover {
+  color: #FFF;
+}
+
+.info-divider {
+  width: 100%;
+  height: 2px;
+  background: #444;
+  margin: 8px 0;
+}
+
+.info-row {
+  font-size: 7px;
+  margin-bottom: 4px;
+  line-height: 1.6;
+}
+
+.info-label {
+  color: #888;
+}
+
+.info-task {
+  font-size: 7px;
+  line-height: 1.8;
+  color: var(--accent);
+  margin-bottom: 4px;
+  padding: 4px;
+  background: rgba(255, 215, 0, 0.08);
+  border-left: 2px solid var(--accent);
+}
+
+.info-footer {
+  font-size: 6px;
+  color: #666;
+  line-height: 1.6;
+  font-style: italic;
+}

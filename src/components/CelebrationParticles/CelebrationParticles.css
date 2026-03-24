@@ -1,0 +1,35 @@
+/* ===== Celebration Star Particles ===== */
+.celebration-particles {
+  position: absolute;
+  top: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 150;
+  pointer-events: none;
+}
+
+.celebration-star {
+  position: absolute;
+  font-size: 12px;
+  opacity: 0;
+  animation: starBurst 0.8s ease-out forwards;
+  animation-delay: var(--delay, 0s);
+}
+
+@keyframes starBurst {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) scale(0.5);
+  }
+  50% {
+    opacity: 1;
+    transform: translate(var(--dx), var(--dy)) scale(1.2);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(
+      calc(var(--dx) * 1.5),
+      calc(var(--dy) * 1.5)
+    ) scale(0.3);
+  }
+}

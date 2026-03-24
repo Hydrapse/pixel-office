@@ -1,0 +1,92 @@
+/* ===== Dialogue Bubble ===== */
+.dialogue-bubble {
+  position: absolute;
+  top: -20px;
+  z-index: 110;
+  pointer-events: none;
+  max-width: 160px;
+  animation: dialogueAppear 0.3s ease-out forwards;
+}
+
+/* Direction positioning */
+.dialogue-bubble.point-left {
+  right: 100%;
+  margin-right: 4px;
+}
+
+.dialogue-bubble.point-right {
+  left: 100%;
+  margin-left: 4px;
+}
+
+/* ===== Bubble Content ===== */
+.dialogue-content {
+  position: relative;
+  padding: 4px 8px;
+  background: var(--dialogue-bg, #FFF9E6);
+  border: 2px solid var(--dialogue-border, #B8860B);
+  font-family: 'Press Start 2P', monospace;
+  font-size: 7px;
+  line-height: 1.4;
+  color: #333;
+  white-space: normal;
+  word-break: break-all;
+  clip-path: polygon(
+    4px 0%, calc(100% - 4px) 0%,
+    100% 4px, 100% calc(100% - 4px),
+    calc(100% - 4px) 100%, 4px 100%,
+    0% calc(100% - 4px), 0% 4px
+  );
+}
+
+/* ===== Side Arrows (outside dialogue-content to avoid clip-path) ===== */
+.dialogue-arrow-right {
+  position: absolute;
+  top: 50%;
+  right: -6px;
+  transform: translateY(-50%);
+  width: 0;
+  height: 0;
+  border-top: 4px solid transparent;
+  border-bottom: 4px solid transparent;
+  border-left: 6px solid var(--dialogue-border, #B8860B);
+}
+
+.dialogue-arrow-left {
+  position: absolute;
+  top: 50%;
+  left: -6px;
+  transform: translateY(-50%);
+  width: 0;
+  height: 0;
+  border-top: 4px solid transparent;
+  border-bottom: 4px solid transparent;
+  border-right: 6px solid var(--dialogue-border, #B8860B);
+}
+
+/* ===== Animations ===== */
+@keyframes dialogueAppear {
+  0% {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.dialogue-fadeout {
+  animation: dialogueFadeOut 0.3s ease-in forwards;
+}
+
+@keyframes dialogueFadeOut {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.7) translateY(-8px);
+  }
+}

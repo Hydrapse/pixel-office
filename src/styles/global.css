@@ -1,0 +1,73 @@
+/* ===== Global Reset & Pixel Foundation ===== */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  transition: color 0.3s, background-color 0.3s, border-color 0.3s;
+}
+
+:root {
+  /* Pixel unit */
+  --px: 4px;
+
+  /* Scene colors */
+  --wall: #E8DCC8;
+  --floor-light: #8B7355;
+  --floor-dark: #7A6548;
+  --shadow: #4A3728;
+  --sky: #87CEEB;
+  --window-sky: #87CEEB;
+  --curtain: #F5F5DC;
+
+  /* Furniture */
+  --desk-top: #D2B48C;
+  --desk-leg: #8B7355;
+  --chair: #2F2F2F;
+  --screen-bg: #1A1A2E;
+  --screen-glow: #00FF41;
+  --whiteboard: #F5F5F5;
+  --whiteboard-text: #333333;
+
+  /* Characters */
+  --orion: #9B59B6;
+  --orion-dark: #7D3C98;
+  --parker: #3498DB;
+  --parker-dark: #2471A3;
+  --devon: #2ECC71;
+  --devon-dark: #1E8449;
+  --quinn: #E67E22;
+  --quinn-dark: #CA6F1E;
+
+  /* Skin */
+  --skin: #FDBCB4;
+  --skin-shadow: #E8A090;
+
+  /* UI */
+  --bubble-bg: #FFFFFF;
+  --bubble-border: #333333;
+  --panel-bg: #1A1A2E;
+  --panel-text: #E0E0E0;
+  --accent: #FFD700;
+
+  /* Dialogue bubbles */
+  --dialogue-bg: #FFF9E6;
+  --dialogue-border: #B8860B;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #1a1a2e;
+  font-family: 'Press Start 2P', monospace;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+#root {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

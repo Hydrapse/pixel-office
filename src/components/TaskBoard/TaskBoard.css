@@ -1,0 +1,715 @@
+/* ===== TaskBoard Overlay ===== */
+.taskboard-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  z-index: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: tbOverlayFade 0.2s ease-out;
+}
+
+@keyframes tbOverlayFade {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+/* ===== Popup Container ===== */
+.taskboard-popup {
+  width: 480px;
+  max-width: 95vw;
+  max-height: 90vh;
+  background: rgba(26, 26, 46, 0.95);
+  border: 2px solid #444;
+  padding: 12px;
+  font-family: 'Press Start 2P', monospace;
+  position: relative;
+  animation: tbPop 0.3s ease-out;
+  transform-origin: var(--wb-x, 50%) var(--wb-y, 50%);
+  display: flex;
+  flex-direction: column;
+  clip-path: polygon(
+    4px 0%, calc(100% - 4px) 0%,
+    100% 4px, 100% calc(100% - 4px),
+    calc(100% - 4px) 100%, 4px 100%,
+    0% calc(100% - 4px), 0% 4px
+  );
+}
+
+@keyframes tbPop {
+  0% { transform: scale(0); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* ===== Header ===== */
+.taskboard-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid #444;
+}
+
+.taskboard-title {
+  font-size: 10px;
+  color: var(--accent, #FFD700);
+}
+
+.taskboard-close {
+  background: none;
+  border: 2px solid #666;
+  color: #999;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 8px;
+  padding: 2px 6px;
+  cursor: pointer;
+  clip-path: polygon(
+    2px 0%, calc(100% - 2px) 0%,
+    100% 2px, 100% calc(100% - 2px),
+    calc(100% - 2px) 100%, 2px 100%,
+    0% calc(100% - 2px), 0% 2px
+  );
+}
+
+.taskboard-close:hover {
+  background: #333;
+  color: #fff;
+}
+
+/* ===== Columns Layout ===== */
+.taskboard-columns {
+  display: flex;
+  gap: 8px;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.taskboard-column {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: rgba(255, 255, 255, 0.03);
+  border: 2px solid #333;
+  clip-path: polygon(
+    4px 0%, calc(100% - 4px) 0%,
+    100% 4px, 100% calc(100% - 4px),
+    calc(100% - 4px) 100%, 4px 100%,
+    0% calc(100% - 4px), 0% 4px
+  );
+}
+
+/* Column header */
+.taskboard-column-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 8px;
+  font-size: 7px;
+  color: #ccc;
+  border-bottom: 2px solid #333;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.taskboard-column-count {
+  font-size: 6px;
+  color: #888;
+}
+
+/* Column-specific header accents */
+.taskboard-column-todo .taskboard-column-header {
+  border-bottom-color: #3498DB;
+}
+.taskboard-column-doing .taskboard-column-header {
+  border-bottom-color: #E67E22;
+}
+.taskboard-column-done .taskboard-column-header {
+  border-bottom-color: #2ECC71;
+}
+
+/* Column body */
+.taskboard-column-body {
+  padding: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+  min-height: 60px;
+}
+
+.taskboard-empty {
+  color: #555;
+  font-size: 8px;
+  text-align: center;
+  padding: 16px 0;
+}
+
+/* ===== Task Card ===== */
+.task-card {
+  display: flex;
+  align-items: stretch;
+  background: #2A2A4E;
+  border: 2px solid #444;
+  cursor: pointer;
+  transition: all 0.5s ease-in-out;
+  animation: taskSlideIn 0.4s ease-out;
+  clip-path: polygon(
+    2px 0%, calc(100% - 2px) 0%,
+    100% 2px, 100% calc(100% - 2px),
+    calc(100% - 2px) 100%, 2px 100%,
+    0% calc(100% - 2px), 0% 2px
+  );
+}
+
+@keyframes taskSlideIn {
+  0% {
+    opacity: 0;
+    transform: translateX(-8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.task-card:hover {
+  filter: brightness(1.2);
+  border-color: #666;
+}
+
+.task-card-animating {
+  animation: taskMove 0.5s ease-in-out;
+}
+
+@keyframes taskMove {
+  0% {
+    opacity: 0.3;
+    transform: translateY(-8px) scale(0.95);
+  }
+  50% {
+    opacity: 0.7;
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Color bar (left strip) */
+.task-card-color-bar {
+  width: 4px;
+  flex-shrink: 0;
+}
+
+/* Card content */
+.task-card-content {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 4px 6px;
+  min-width: 0;
+  flex: 1;
+}
+
+.task-card-title {
+  font-size: 6px;
+  color: #E0E0E0;
+  line-height: 1.4;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.task-card-assignee {
+  font-size: 5px;
+  line-height: 1.2;
+}
+
+/* Priority indicator */
+.task-card-priority {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  font-size: 8px;
+  color: #E74C3C;
+  flex-shrink: 0;
+}
+
+/* ===== Progress Bar ===== */
+.taskboard-progress {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 2px solid #444;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.taskboard-progress-label {
+  font-size: 6px;
+  color: #999;
+  white-space: nowrap;
+}
+
+.taskboard-progress-bar {
+  flex: 1;
+  height: 12px;
+  background: #2A2A4E;
+  border: 2px solid #444;
+  clip-path: polygon(
+    2px 0%, calc(100% - 2px) 0%,
+    100% 2px, 100% calc(100% - 2px),
+    calc(100% - 2px) 100%, 2px 100%,
+    0% calc(100% - 2px), 0% 2px
+  );
+}
+
+.taskboard-progress-fill {
+  height: 100%;
+  background: #2ECC71;
+  transition: width 0.5s ease;
+}
+
+/* ===== Task Detail Popup ===== */
+.task-detail-backdrop {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  animation: tbOverlayFade 0.15s ease-out;
+}
+
+.task-detail {
+  width: 200px;
+  background: #1E1E3A;
+  border: 2px solid #555;
+  padding: 10px;
+  font-family: 'Press Start 2P', monospace;
+  animation: tbPop 0.2s ease-out;
+  clip-path: polygon(
+    4px 0%, calc(100% - 4px) 0%,
+    100% 4px, 100% calc(100% - 4px),
+    calc(100% - 4px) 100%, 4px 100%,
+    0% calc(100% - 4px), 0% 4px
+  );
+}
+
+.task-detail-header {
+  border-bottom: 2px solid #555;
+  padding-bottom: 6px;
+  margin-bottom: 6px;
+}
+
+.task-detail-id {
+  font-size: 5px;
+  color: #888;
+  display: block;
+  margin-bottom: 2px;
+}
+
+.task-detail-title {
+  font-size: 7px;
+  color: #FFD700;
+  display: block;
+  line-height: 1.4;
+}
+
+.task-detail-row {
+  margin-bottom: 6px;
+}
+
+.task-detail-label {
+  font-size: 5px;
+  color: #888;
+  display: block;
+  margin-bottom: 2px;
+}
+
+.task-detail-value {
+  font-size: 6px;
+  color: #E0E0E0;
+  line-height: 1.4;
+}
+
+.task-detail-status {
+  font-size: 6px;
+  display: inline-block;
+  padding: 2px 4px;
+  border: 1px solid #444;
+}
+
+.task-detail-status-todo { color: #3498DB; }
+.task-detail-status-doing { color: #E67E22; }
+.task-detail-status-done { color: #2ECC71; }
+
+/* Actions */
+.task-detail-actions {
+  display: flex;
+  gap: 4px;
+  margin-top: 8px;
+  padding-top: 6px;
+  border-top: 2px solid #444;
+}
+
+.task-detail-btn {
+  flex: 1;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 5px;
+  padding: 4px 6px;
+  cursor: pointer;
+  border: 2px solid #555;
+  background: #2A2A4E;
+  color: #ccc;
+  clip-path: polygon(
+    2px 0%, calc(100% - 2px) 0%,
+    100% 2px, 100% calc(100% - 2px),
+    calc(100% - 2px) 100%, 2px 100%,
+    0% calc(100% - 2px), 0% 2px
+  );
+}
+
+.task-detail-btn:hover {
+  background: #3A3A5E;
+}
+
+.task-detail-btn-complete {
+  color: #2ECC71;
+  border-color: #2ECC71;
+}
+
+.task-detail-btn-complete:hover {
+  background: rgba(46, 204, 113, 0.15);
+}
+
+/* ===== Tip Banner ===== */
+.taskboard-tip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 8px;
+  margin-bottom: 6px;
+  background: rgba(52, 152, 219, 0.12);
+  border: 2px solid rgba(52, 152, 219, 0.35);
+  animation: taskSlideIn 0.3s ease-out;
+  clip-path: polygon(
+    4px 0%, calc(100% - 4px) 0%,
+    100% 4px, 100% calc(100% - 4px),
+    calc(100% - 4px) 100%, 4px 100%,
+    0% calc(100% - 4px), 0% 4px
+  );
+}
+
+.taskboard-tip-text {
+  flex: 1;
+  font-size: 5px;
+  color: #8BC4EA;
+  line-height: 1.6;
+}
+
+.taskboard-tip-close {
+  background: none;
+  border: none;
+  color: #6AAFDB;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 6px;
+  cursor: pointer;
+  padding: 2px;
+  flex-shrink: 0;
+  transition: color 0.15s;
+}
+
+.taskboard-tip-close:hover {
+  color: #fff;
+}
+
+/* ===== Parallel Badge ===== */
+.taskboard-parallel-badge {
+  font-size: 5px;
+  color: #2ECC71;
+  white-space: nowrap;
+  animation: parallelPulse 2s ease-in-out infinite;
+}
+
+@keyframes parallelPulse {
+  0%, 100% { opacity: 0.8; }
+  50%      { opacity: 1; }
+}
+
+/* ===== New Task Button (in todo column) ===== */
+.new-task-btn {
+  width: 100%;
+  padding: 6px 4px;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 6px;
+  color: #888;
+  background: transparent;
+  border: 2px dashed #444;
+  cursor: pointer;
+  transition: color 0.15s, border-color 0.15s, background 0.15s;
+  clip-path: polygon(
+    2px 0%, calc(100% - 2px) 0%,
+    100% 2px, 100% calc(100% - 2px),
+    calc(100% - 2px) 100%, 2px 100%,
+    0% calc(100% - 2px), 0% 2px
+  );
+}
+
+.new-task-btn:hover {
+  color: var(--accent, #FFD700);
+  border-color: var(--accent, #FFD700);
+  background: rgba(255, 215, 0, 0.06);
+}
+
+/* ===== New Task Form Modal ===== */
+.ntf-backdrop {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 15;
+  animation: tbOverlayFade 0.15s ease-out;
+}
+
+.ntf-modal {
+  width: 320px;
+  max-width: 90%;
+  background: rgba(26, 26, 46, 0.98);
+  border: 2px solid #555;
+  padding: 14px 16px;
+  font-family: 'Press Start 2P', monospace;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  animation: tbPop 0.25s ease-out;
+  clip-path: polygon(
+    4px 0%, calc(100% - 4px) 0%,
+    100% 4px, 100% calc(100% - 4px),
+    calc(100% - 4px) 100%, 4px 100%,
+    0% calc(100% - 4px), 0% 4px
+  );
+}
+
+/* ===== Form Header ===== */
+.ntf-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 8px;
+  border-bottom: 2px solid #444;
+}
+
+.ntf-title {
+  font-size: 8px;
+  color: var(--accent, #FFD700);
+}
+
+.ntf-close {
+  background: none;
+  border: 2px solid #666;
+  color: #999;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 7px;
+  padding: 2px 5px;
+  cursor: pointer;
+  clip-path: polygon(
+    2px 0%, calc(100% - 2px) 0%,
+    100% 2px, 100% calc(100% - 2px),
+    calc(100% - 2px) 100%, 2px 100%,
+    0% calc(100% - 2px), 0% 2px
+  );
+  transition: background 0.15s, color 0.15s;
+}
+
+.ntf-close:hover {
+  background: #333;
+  color: #fff;
+}
+
+/* ===== Form Labels ===== */
+.ntf-label {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 6px;
+  color: #999;
+  margin-top: 2px;
+}
+
+.ntf-required {
+  color: #E74C3C;
+}
+
+/* ===== Form Inputs ===== */
+.ntf-input {
+  width: 100%;
+  min-width: 280px;
+  height: 32px;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 7px;
+  color: #E0E0E0;
+  background: var(--panel-bg, #1A1A2E);
+  border: 2px solid var(--bubble-border, #333333);
+  padding: 6px 10px;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.ntf-input:focus {
+  border-color: var(--accent, #FFD700);
+  box-shadow: 0 0 0 1px rgba(255, 215, 0, 0.15);
+}
+
+.ntf-input::placeholder {
+  color: #555;
+  font-size: 6px;
+}
+
+.ntf-select {
+  width: 100%;
+  height: 28px;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 6px;
+  color: #E0E0E0;
+  background: var(--panel-bg, #1A1A2E);
+  border: 2px solid var(--bubble-border, #333333);
+  padding: 4px 8px;
+  outline: none;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+  transition: border-color 0.15s;
+}
+
+.ntf-select:focus {
+  border-color: var(--accent, #FFD700);
+}
+
+.ntf-textarea {
+  width: 100%;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 6px;
+  color: #E0E0E0;
+  background: var(--panel-bg, #1A1A2E);
+  border: 2px solid var(--bubble-border, #333333);
+  padding: 6px 10px;
+  outline: none;
+  resize: none;
+  line-height: 1.6;
+  transition: border-color 0.15s;
+}
+
+.ntf-textarea:focus {
+  border-color: var(--accent, #FFD700);
+}
+
+.ntf-textarea::placeholder {
+  color: #555;
+  font-size: 6px;
+}
+
+/* ===== Assignee Row ===== */
+.ntf-assignee-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ntf-assignee-row .ntf-select {
+  flex: 1;
+}
+
+.ntf-role-hint {
+  font-size: 6px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* ===== Role Legend ===== */
+.ntf-role-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: -2px;
+}
+
+.ntf-role-chip {
+  font-size: 5px;
+  padding: 2px 5px;
+  border: 1px solid;
+  opacity: 0.7;
+  white-space: nowrap;
+}
+
+/* ===== Form Actions ===== */
+.ntf-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 6px;
+  padding-top: 8px;
+  border-top: 2px solid #444;
+}
+
+.ntf-btn {
+  flex: 1;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 7px;
+  padding: 8px 10px;
+  cursor: pointer;
+  border: 2px solid #555;
+  background: #2A2A4E;
+  color: #ccc;
+  transition: background 0.15s, border-color 0.15s, transform 0.1s;
+  clip-path: polygon(
+    4px 0%, calc(100% - 4px) 0%,
+    100% 4px, 100% calc(100% - 4px),
+    calc(100% - 4px) 100%, 4px 100%,
+    0% calc(100% - 4px), 0% 4px
+  );
+}
+
+.ntf-btn:hover {
+  background: #3A3A5E;
+}
+
+.ntf-btn:active {
+  transform: scale(0.97);
+}
+
+.ntf-btn-submit {
+  color: var(--accent, #FFD700);
+  border-color: var(--accent, #FFD700);
+  background: rgba(255, 215, 0, 0.08);
+}
+
+.ntf-btn-submit:hover {
+  background: rgba(255, 215, 0, 0.18);
+}
+
+.ntf-btn-submit:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.ntf-btn-cancel {
+  color: #999;
+}
+
+.ntf-btn-cancel:hover {
+  background: rgba(255, 255, 255, 0.06);
+}

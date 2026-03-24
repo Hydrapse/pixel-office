@@ -1,0 +1,242 @@
+/* ===== Pixel Cuckoo Clock ===== */
+
+.clock {
+  position: absolute;
+  z-index: 6;
+  width: 28px;   /* 7 blocks × 4px */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  image-rendering: pixelated;
+}
+
+/* --- Triangular Roof --- */
+.clock-roof {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 28px;
+}
+
+.clock-roof-row {
+  height: 4px;
+  background: #4A3728;
+}
+
+.clock-roof-r1 {
+  width: 12px;
+}
+
+.clock-roof-r2 {
+  width: 20px;
+}
+
+/* --- Cuckoo bird area (between roof and body) --- */
+.clock-cuckoo-area {
+  position: relative;
+  width: 20px;
+  height: 4px;
+  background: #D2B48C;
+  border-left: 2px solid #8B7355;
+  border-right: 2px solid #8B7355;
+  overflow: hidden;
+}
+
+.clock-cuckoo-door {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 4px;
+  height: 4px;
+  margin-left: -2px;
+  background: #4A3728;
+  border-radius: 0;
+}
+
+.clock-cuckoo-bird {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  margin-left: -4px;
+  width: 8px;
+  height: 4px;
+  transform: translateY(4px);
+  transition: transform 0.3s steps(3);
+}
+
+.cuckoo-active .clock-cuckoo-bird {
+  animation: cuckooPopOut 3s steps(4) forwards;
+}
+
+.bird-body {
+  position: absolute;
+  left: 2px;
+  top: 0;
+  width: 4px;
+  height: 4px;
+  background: #E67E22;
+}
+
+.bird-beak {
+  position: absolute;
+  left: 6px;
+  top: 0;
+  width: 2px;
+  height: 2px;
+  background: #FFD700;
+}
+
+@keyframes cuckooPopOut {
+  0%   { transform: translateY(4px); }
+  15%  { transform: translateY(-2px); }
+  30%  { transform: translateY(4px); }
+  45%  { transform: translateY(-2px); }
+  60%  { transform: translateY(4px); }
+  75%  { transform: translateY(-2px); }
+  90%  { transform: translateY(4px); }
+  100% { transform: translateY(4px); }
+}
+
+/* --- Clock Body --- */
+.clock-body {
+  width: 20px;
+  height: 20px;
+  background: #D2B48C;
+  border: 2px solid #8B7355;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+/* --- Clock Face --- */
+.clock-face {
+  position: relative;
+  width: 12px;
+  height: 12px;
+  background: #F5F5F5;
+  border: 1px solid #333333;
+  border-radius: 0;
+}
+
+/* Tick marks (12/3/6/9) */
+.clock-tick {
+  position: absolute;
+  background: #333333;
+}
+
+.clock-tick-12 {
+  top: 0;
+  left: 50%;
+  width: 2px;
+  height: 2px;
+  margin-left: -1px;
+}
+
+.clock-tick-6 {
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  height: 2px;
+  margin-left: -1px;
+}
+
+.clock-tick-3 {
+  right: 0;
+  top: 50%;
+  width: 2px;
+  height: 2px;
+  margin-top: -1px;
+}
+
+.clock-tick-9 {
+  left: 0;
+  top: 50%;
+  width: 2px;
+  height: 2px;
+  margin-top: -1px;
+}
+
+/* Center pivot */
+.clock-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 2px;
+  height: 2px;
+  margin-top: -1px;
+  margin-left: -1px;
+  background: #333333;
+  z-index: 5;
+}
+
+/* --- Clock Hands --- */
+.clock-hand {
+  position: absolute;
+  bottom: 50%;
+  left: 50%;
+  transform-origin: bottom center;
+  image-rendering: pixelated;
+}
+
+.clock-hand-hour {
+  width: 2px;
+  height: 4px;
+  margin-left: -1px;
+  background: #4A3728;
+  z-index: 2;
+}
+
+.clock-hand-minute {
+  width: 1px;
+  height: 5px;
+  background: #4A3728;
+  z-index: 3;
+}
+
+.clock-hand-second {
+  width: 1px;
+  height: 5px;
+  background: #E74C3C;
+  z-index: 4;
+  /* No CSS transition — jumps discretely each second */
+}
+
+/* --- Pendulum --- */
+.clock-pendulum-container {
+  width: 4px;
+  height: 12px;
+  position: relative;
+  overflow: visible;
+}
+
+.clock-pendulum {
+  position: relative;
+  width: 4px;
+  height: 12px;
+  transform-origin: top center;
+  animation: pendulumSwing 1s ease-in-out infinite;
+}
+
+.clock-pendulum-rod {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 1px;
+  height: 8px;
+  background: #333333;
+}
+
+.clock-pendulum-bob {
+  position: absolute;
+  left: 0;
+  top: 8px;
+  width: 4px;
+  height: 4px;
+  background: #FFD700;
+}
+
+@keyframes pendulumSwing {
+  0%, 100% { transform: rotate(-8deg); }
+  50%      { transform: rotate(8deg); }
+}
